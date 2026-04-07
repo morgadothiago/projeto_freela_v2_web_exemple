@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { Button } from '@/components/ui/button';
+import { Avatar, UserAvatar } from '@/components/ui/avatar';
 import {
   LayoutDashboard,
   Calendar,
@@ -65,15 +67,13 @@ function UserMenuPopup({
   onLogout: () => void;
 }) {
   return (
-    <div className="absolute bottom-full left-0 mb-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50">
+    <div className="absolute bottom-full left-0 mb-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-50">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100">
-        <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-xs font-bold">{initials}</span>
-        </div>
+        <Avatar fallback={initials} size="sm" />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-gray-900 truncate">{name}</p>
-          <p className="text-xs text-gray-400 truncate">{email}</p>
+          <p className="text-sm font-medium text-gray-900 truncate">{name}</p>
+          <p className="text-xs text-gray-500 truncate">{email}</p>
         </div>
       </div>
 
@@ -82,7 +82,7 @@ function UserMenuPopup({
         <Link
           href="/dashboard/perfil"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
           <User size={16} className="text-gray-400" />
           Minha Conta
@@ -90,7 +90,7 @@ function UserMenuPopup({
         <Link
           href="/dashboard/configuracoes"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
           <Settings size={16} className="text-gray-400" />
           Configurações
@@ -98,7 +98,7 @@ function UserMenuPopup({
         <Link
           href="/dashboard/notificacoes"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
         >
           <Bell size={16} className="text-gray-400" />
           Notificações
@@ -109,7 +109,7 @@ function UserMenuPopup({
       <div className="border-t border-gray-100 py-1.5">
         <button
           onClick={onLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors"
+          className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
         >
           <LogOut size={16} />
           Sair
@@ -165,19 +165,17 @@ function UserFooter({
 
       <button
         onClick={() => setMenuOpen((v) => !v)}
-        className={`flex items-center gap-3 hover:bg-gray-50 rounded-xl transition-colors ${
-          sidebarOpen ? 'w-full px-2 py-2' : 'w-9 h-9 justify-center'
+        className={`flex items-center gap-3 hover:bg-gray-50 rounded-xl transition-colors w-full ${
+          sidebarOpen ? 'px-2 py-2' : 'justify-center'
         }`}
         title={!sidebarOpen ? displayName : undefined}
       >
-        <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-xs font-bold">{initials}</span>
-        </div>
+        <Avatar fallback={initials} size="sm" />
         {sidebarOpen && (
           <>
             <div className="min-w-0 flex-1 text-left">
-              <p className="text-sm font-medium text-gray-800 truncate">{displayName}</p>
-              <p className="text-xs text-gray-400 truncate">{email}</p>
+              <p className="text-sm font-medium text-gray-900 truncate">{displayName}</p>
+              <p className="text-xs text-gray-500 truncate">{email}</p>
             </div>
             <ChevronUp
               size={14}
@@ -272,13 +270,11 @@ export function Sidebar() {
             <Image src="/logo-freela-new.png" alt="FreeLa" width={88} height={28} className="h-auto" />
           </div>
           <div className="px-4 pb-4">
-            <Link
-              href="/dashboard/vagas/nova"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 transition-all"
-            >
-              <Plus size={16} strokeWidth={2.5} />
-              Publicar Serviço
+            <Link href="/dashboard/vagas/nova" onClick={() => setMobileOpen(false)}>
+              <Button className="w-full gap-2" size="sm">
+                <Plus size={16} strokeWidth={2.5} />
+                Publicar Serviço
+              </Button>
             </Link>
           </div>
           <nav className="flex-1 px-3 space-y-0.5">
@@ -299,15 +295,14 @@ export function Sidebar() {
 
         {/* CTA */}
         <div className={`transition-all duration-200 ${isOpen ? 'px-4 pb-4' : 'px-2.5 pt-4 pb-3'}`}>
-          <Link
-            href="/dashboard/vagas/nova"
-            title="Publicar Serviço"
-            className={`flex items-center justify-center gap-2 rounded-xl bg-orange-500 text-white font-semibold hover:bg-orange-600 active:scale-[0.98] transition-all shadow-sm shadow-orange-200 ${
-              isOpen ? 'w-full py-2.5 px-4 text-sm' : 'w-9 h-9'
-            }`}
-          >
-            <Plus size={16} strokeWidth={2.5} />
-            {isOpen && <span>Publicar Serviço</span>}
+          <Link href="/dashboard/vagas/nova" title="Publicar Serviço">
+            <Button 
+              className={isOpen ? "w-full gap-2" : "w-10 h-10"}
+              size={isOpen ? "sm" : "icon"}
+            >
+              <Plus size={16} strokeWidth={2.5} />
+              {isOpen && <span>Publicar Serviço</span>}
+            </Button>
           </Link>
         </div>
 
