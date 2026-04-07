@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signIn } from 'next-auth/react';
-import { Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { Mail, Lock, AlertCircle } from 'lucide-react';
 import { loginSchema, type LoginFormData } from '@/lib/validations/login.schema';
 import { login } from '@/features/auth/services/auth.service';
+import { Button, Input, PasswordInput, Alert, Label } from '@/components/ui';
 
 interface LoginFormProps {
   redirect?: string;
@@ -17,7 +18,6 @@ export function LoginForm({ redirect = '/' }: LoginFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -40,13 +40,11 @@ export function LoginForm({ redirect = '/' }: LoginFormProps) {
       let profileType = '';
 
       if (session.context?.profilesByModule) {
-        // Pega o primeiro módulo disponível
         const firstModule = Object.keys(session.context.profilesByModule)[0];
         if (firstModule) {
           const profile = session.context.profilesByModule[firstModule];
           contractorId = profile?.contractorId ?? '';
           
-          // Determina o profileType baseado no módulo
           if (firstModule === 'freela-em-casa') {
             profileType = 'residential';
           } else if (firstModule === 'bars-restaurants') {
@@ -94,59 +92,38 @@ export function LoginForm({ redirect = '/' }: LoginFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-sm space-y-5">
       {error && (
-        <div className="flex items-center gap-2.5 p-3.5 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl">
-          <AlertCircle size={16} className="flex-shrink-0" />
+        <Alert variant="destructive">
+          <AlertCircle className="h-5 w-5" />
           {error}
-        </div>
+        </Alert>
       )}
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+      <div className="space-y-2">
+        <Label htmlFor="email">
           E-mail <span className="text-red-500">*</span>
-        </label>
-        <input
+        </Label>
+        <Input
           id="email"
           type="email"
           autoComplete="email"
           {...register('email')}
-          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors bg-gray-50"
+          icon={<Mail size={18} />}
           placeholder="seu@email.com"
+          error={errors.email?.message}
         />
-        {errors.email && (
-          <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-            <AlertCircle size={13} />
-            {errors.email.message}
-          </p>
-        )}
       </div>
 
-      <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
+      <div className="space-y-2">
+        <Label htmlFor="password">
           Senha <span className="text-red-500">*</span>
-        </label>
-        <div className="relative">
-          <input
-            id="password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="current-password"
-            {...register('password')}
-            className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors bg-gray-50"
-            placeholder="Sua senha"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-          </button>
-        </div>
-        {errors.password && (
-          <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-            <AlertCircle size={13} />
-            {errors.password.message}
-          </p>
-        )}
+        </Label>
+        <PasswordInput
+          id="password"
+          autoComplete="current-password"
+          {...register('password')}
+          placeholder="Sua senha"
+          error={errors.password?.message}
+        />
       </div>
 
       <div className="text-right">
@@ -155,27 +132,13 @@ export function LoginForm({ redirect = '/' }: LoginFormProps) {
         </a>
       </div>
 
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="w-full bg-orange-500 text-white py-3.5 px-4 rounded-xl font-semibold hover:bg-orange-600 active:scale-[0.98] focus:ring-4 focus:ring-orange-200 transition-all shadow-md shadow-orange-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-      >
-        {isLoading ? (
-          <>
-            <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-            </svg>
-            Entrando...
-          </>
-        ) : (
-          'Entrar'
-        )}
-      </button>
+      <Button type="submit" loading={isLoading} className="w-full">
+        {isLoading ? 'Entrando...' : 'Entrar'}
+      </Button>
 
       <p className="text-center text-sm text-gray-600">
         Não tem uma conta?{' '}
-        <a href="/register" className="font-semibold text-orange-500 hover:text-orange-600 transition-colors">
+        <a href="/register" className="font-semibold text-yellow-500 hover:text-yellow-600 transition-colors">
           Cadastre-se grátis
         </a>
       </p>

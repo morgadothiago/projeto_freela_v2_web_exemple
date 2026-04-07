@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Building2, Home, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui';
 import type { ProviderModule } from '@/features/onboarding/services/provider.service';
 
 const options: {
@@ -86,19 +87,14 @@ export function ProviderModuleForm() {
         );
       })}
 
-      <button
-        type="button"
-        onClick={handleConfirm}
-        disabled={!selected}
-        className={`w-full py-3.5 px-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 mt-2 ${
-          selected
-            ? 'bg-orange-500 text-white hover:bg-orange-600 active:scale-[0.98] shadow-md shadow-orange-200 focus:ring-4 focus:ring-orange-200'
-            : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-        }`}
+      <Button 
+        onClick={handleConfirm} 
+        disabled={!selected} 
+        className="w-full mt-2"
       >
         Continuar
         <ArrowRight size={18} />
-      </button>
+      </Button>
     </div>
   );
 }

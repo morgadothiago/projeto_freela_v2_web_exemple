@@ -173,8 +173,9 @@ export default function MinhaContaPage() {
           // Tenta campos estruturados da API; fallback: localStorage → parse da string
           const stored = getStoredDisplay(contractorId);
           const parsed = data.address ? parseAddressString(data.address) : {};
+          const dataAny = data as unknown as Record<string, string>;
           const addr = (field: string) =>
-            (data as Record<string, string>)[field] ||
+            dataAny[field] ||
             stored?.[field] ||
             parsed[field] ||
             '';
@@ -202,8 +203,9 @@ export default function MinhaContaPage() {
           // Tenta campos estruturados da API; fallback: localStorage → parse da string
           const stored = getStoredDisplay(contractorId);
           const parsed = data.address ? parseAddressString(data.address) : {};
+          const dataAny = data as unknown as Record<string, string>;
           const addr = (field: string) =>
-            (data as Record<string, string>)[field] ||
+            dataAny[field] ||
             stored?.[field] ||
             parsed[field] ||
             '';

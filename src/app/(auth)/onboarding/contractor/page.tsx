@@ -47,7 +47,7 @@ export default function ContractorProfileTypePage() {
       </div>
 
       {/* Direita — painel laranja */}
-      <div className="hidden lg:flex w-1/2 bg-gradient-to-br from-orange-500 via-orange-500 to-orange-600 relative overflow-hidden flex-col items-center justify-center p-12">
+      <div className="hidden lg:flex w-1/2 bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-500 relative overflow-hidden flex-col items-center justify-center p-12">
         <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/10 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
         <div className="relative text-center max-w-xs">
